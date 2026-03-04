@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: pgbouncer_proxy
+    volumes:
+      - D:\PgBouncer_Project\pgbouncer\src\main\resources\pgbouncer\pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+      - D:\PgBouncer_Project\pgbouncer\src\main\resources\pgbouncer\userlist.txt:/etc/pgbouncer/userlist.txt:ro
+    ports:
+      - "6432:6432"
+    depends_on:
+      - postgres
